@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="account_journal_dashboard_kanban_view_pilc" model="ir.ui.view">
+        <field name="name">pilc.account.journal.kanban.dashboard</field>
+        <field name="model">account.journal.dashboard.kanban</field>
+        <field name="inherit_id" ref="account_accountant.account_journal_dashboard_kanban_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_open_reconcile']" position="replace">
+                <style type="text/css">.my-yellow-style {
+                    background-color: #fff666;
+                }</style>
+                <button t-if="dashboard.number_to_reconcile > 0" type="object" name="action_open_reconcile" class="btn my-yellow-style d-block text-nowrap" groups="account.group_account_basic"><t t-out="dashboard.number_to_reconcile"/> to reconcile</button>
+            </xpath>
+        </field>
+    </record>
+</odoo>
