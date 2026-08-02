@@ -7,7 +7,8 @@
         <field name="arch" type="xml">
             <xpath expr="//button[@name='action_open_reconcile']" position="replace">
                 <style type="text/css">.my-yellow-style {
-                    background-color: #fff666;
+                background-color: #fff666;
+                color: #111827;
                 }</style>
                 <button t-if="dashboard.number_to_reconcile > 0" type="object" name="action_open_reconcile" class="btn my-yellow-style d-block text-nowrap" groups="account.group_account_basic"><t t-out="dashboard.number_to_reconcile"/> to reconcile</button>
             </xpath>
